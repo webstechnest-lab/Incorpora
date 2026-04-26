@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account — Incorpora</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background: var(--navy); }
+
+  .signup-wrap {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* LEFT — form panel */
+  .signup-form-panel {
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    padding: 3rem 2rem; order: 1;
+  }
+  .signup-form-box { width: 100%; max-width: 440px; }
+
+  .form-logo {
+    display: inline-flex; align-items: center; gap: 9px;
+    text-decoration: none; margin-bottom: 2rem;
+  }
+  .form-logo-mark {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 800; font-size: 15px; color: var(--navy);
+  }
+  .form-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700; color: var(--navy);
+  }
+  .form-logo-text em { color: var(--gold); font-style: normal; }
+
+  .form-heading  { font-size: 1.75rem; color: var(--navy); margin-bottom: .35rem; }
+  .form-subhead  { font-size: .875rem; color: var(--slate); margin-bottom: 1.75rem; }
+
+  /* Steps indicator (compact) */
+  .mini-steps {
+    display: flex; gap: 6px; margin-bottom: 1.75rem;
+  }
+  .mini-step {
+    flex: 1; height: 4px; border-radius: 2px;
+    background: #e2e8f0; transition: background .4s ease;
+  }
+  .mini-step.done { background: var(--gold); }
+  .mini-step.active { background: var(--gold-light); }
+
+  /* Panel switcher */
+  .su-panel { display: none; }
+  .su-panel.active { display: block; animation: fadeInUp .35s ease; }
+
+  /* Input */
+  .inp-group { margin-bottom: 1rem; }
+  .inp-label {
+    display: block; font-size: .78rem; font-weight: 600;
+    color: var(--navy); letter-spacing: .5px; text-transform: uppercase;
+    margin-bottom: .42rem;
+  }
+  .inp-wrap { position: relative; }
+  .inp-icon {
+    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    font-size: .9rem; color: var(--slate-light); pointer-events: none;
+  }
+  .inp-field {
+    width: 100%; padding: 12px 14px 12px 40px;
+    border: 1.5px solid #e2e8f0; border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif; font-size: .875rem;
+    color: var(--navy); background: var(--white);
+    transition: var(--transition); outline: none;
+  }
+  .inp-field:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,168,75,0.12); }
+  .inp-field.has-error { border-color: #e53e3e; }
+  .inp-toggle {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer;
+    font-size: .82rem; color: var(--slate-light); transition: var(--transition);
+  }
+  .inp-toggle:hover { color: var(--gold); }
+  .inp-error { display: none; color: #e53e3e; font-size: .75rem; margin-top: 3px; }
+  .inp-error.show { display: block; }
+  .inp-hint { font-size: .75rem; color: var(--slate-light); margin-top: 3px; }
+
+  /* Password strength */
+  .pwd-strength { margin-top: 6px; }
+  .strength-bar { display: flex; gap: 4px; margin-bottom: 4px; }
+  .strength-seg { flex: 1; height: 3px; border-radius: 2px; background: #e2e8f0; transition: background .3s; }
+  .strength-label { font-size: .73rem; color: var(--slate-light); }
+
+  /* Two-col grid */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .875rem; }
+
+  /* Plan pills */
+  .plan-pills { display: flex; flex-direction: column; gap: .65rem; margin-bottom: 1.25rem; }
+  .plan-pill {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px;
+    border: 1.5px solid #e2e8f0; border-radius: var(--radius);
+    cursor: pointer; transition: var(--transition);
+    position: relative;
+  }
+  .plan-pill:has(input:checked) {
+    border-color: var(--gold); background: rgba(200,168,75,0.04);
+  }
+  .plan-pill input { position: absolute; opacity: 0; }
+  .plan-pill-icon {
+    width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
+    background: rgba(200,168,75,0.08); display: flex;
+    align-items: center; justify-content: center; font-size: 1.1rem;
+  }
+  .plan-pill-body { flex: 1; }
+  .plan-pill-name { font-weight: 600; font-size: .875rem; color: var(--navy); }
+  .plan-pill-desc { font-size: .76rem; color: var(--slate); margin-top: 1px; }
+  .plan-pill-price { font-family: 'DM Mono', monospace; font-size: .85rem; color: var(--gold); font-weight: 500; }
+  .plan-pill-badge {
+    font-size: .68rem; font-weight: 700;
+    background: var(--gold); color: var(--navy);
+    padding: 2px 8px; border-radius: 100px;
+  }
+
+  /* Terms checkbox */
+  .terms-wrap {
+    display: flex; align-items: flex-start; gap: 9px; margin-bottom: 1.25rem;
+  }
+  .terms-wrap input { accent-color: var(--gold); margin-top: 2px; flex-shrink: 0; }
+  .terms-wrap label { font-size: .82rem; color: var(--slate); cursor: pointer; }
+  .terms-wrap a { color: var(--gold); text-decoration: none; font-weight: 600; }
+
+  /* Nav buttons */
+  .panel-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-top: .5rem;
+  }
+  .btn-back-panel {
+    padding: 12px 20px;
+    background: none; border: 1.5px solid #e2e8f0;
+    border-radius: var(--radius); cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: .875rem;
+    font-weight: 500; color: var(--slate); transition: var(--transition);
+  }
+  .btn-back-panel:hover { border-color: var(--navy); color: var(--navy); }
+  .btn-next-panel {
+    flex: 1; padding: 13px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy); border: none; border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif; font-size: .9rem; font-weight: 700;
+    cursor: pointer; transition: var(--transition);
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    position: relative; overflow: hidden;
+  }
+  .btn-next-panel:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(200,168,75,0.4); }
+
+  /* Loader */
+  .btn-loader {
+    display: none; width: 17px; height: 17px;
+    border: 2px solid rgba(10,22,40,.25); border-top-color: var(--navy);
+    border-radius: 50%; animation: spin .65s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .btn-next-panel.loading .btn-lbl  { display: none; }
+  .btn-next-panel.loading .btn-loader { display: block; }
+  .btn-next-panel.loading { pointer-events: none; opacity: .8; }
+
+  /* Sign in link */
+  .signin-link {
+    text-align: center; margin-top: 1.4rem;
+    font-size: .85rem; color: var(--slate);
+  }
+  .signin-link a { color: var(--gold); font-weight: 600; text-decoration: none; }
+
+  /* Security badge */
+  .security-badge {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    margin-top: 1.25rem; color: var(--slate-light); font-size: .75rem;
+  }
+
+  /* Divider */
+  .or-divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 1.25rem 0; color: var(--slate-light); font-size: .8rem;
+  }
+  .or-divider::before, .or-divider::after {
+    content: ''; flex: 1; height: 1px; background: #e2e8f0;
+  }
+  .social-row { display: flex; gap: 10px; margin-bottom: .5rem; }
+  .btn-social-login {
+    flex: 1; padding: 11px 8px; border: 1.5px solid #e2e8f0;
+    border-radius: var(--radius); background: var(--white); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    font-family: 'DM Sans', sans-serif; font-size: .82rem;
+    font-weight: 500; color: var(--navy); transition: var(--transition);
+  }
+  .btn-social-login:hover { border-color: var(--gold); background: rgba(200,168,75,0.03); }
+
+  /* RIGHT — visual */
+  .signup-visual {
+    background: linear-gradient(160deg, #060f1d 0%, var(--navy-mid) 55%, #0d2040 100%);
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: flex-start; padding: 4rem 3.5rem;
+    position: relative; overflow: hidden; order: 2;
+  }
+  .signup-visual-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(200,168,75,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,168,75,0.04) 1px, transparent 1px);
+    background-size: 48px 48px; pointer-events: none;
+  }
+  .signup-glow {
+    position: absolute; bottom: 20%; right: -10%;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(200,168,75,0.08) 0%, transparent 70%);
+    border-radius: 50%; animation: glow-pulse 5s ease-in-out infinite;
+  }
+  @keyframes glow-pulse {
+    0%,100% { opacity:.5; transform:scale(1); }
+    50%      { opacity:1; transform:scale(1.1); }
+  }
+  .signup-visual-content { position: relative; z-index: 1; max-width: 420px; }
+  .signup-visual-content h2 {
+    font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+    color: var(--white); margin-bottom: 1rem;
+  }
+  .signup-visual-content h2 span { color: var(--gold); }
+  .signup-visual-content p {
+    color: rgba(255,255,255,0.5); font-size: .9rem;
+    line-height: 1.7; margin-bottom: 2.5rem;
+  }
+
+  /* Testimonial card on visual side */
+  .visual-testimonial {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,168,75,0.15);
+    border-radius: 14px; padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .vt-stars { color: var(--gold); font-size: .85rem; margin-bottom: .6rem; }
+  .vt-text  { color: rgba(255,255,255,0.7); font-size: .85rem; line-height: 1.6; font-style: italic; margin-bottom: 1rem; }
+  .vt-author { display: flex; align-items: center; gap: 10px; }
+  .vt-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--navy-light));
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white); font-weight: 700; font-size: .8rem;
+  }
+  .vt-name  { color: var(--white); font-weight: 500; font-size: .82rem; }
+  .vt-title { color: rgba(255,255,255,0.4); font-size: .75rem; }
+
+  /* Checklist */
+  .visual-checklist { list-style: none; }
+  .visual-checklist li {
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.65); font-size: .85rem; padding: 6px 0;
+  }
+  .visual-checklist li::before {
+    content: '✓';
+    width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(200,168,75,0.18); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .68rem; font-weight: 700; flex-shrink: 0;
+  }
+
+  /* Success overlay */
+  #signup-success {
+    display: none; text-align: center; padding: 2rem 0;
+  }
+  .success-ring {
+    width: 76px; height: 76px; border-radius: 50%;
+    background: linear-gradient(135deg, #48bb78, #68d391);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; color: white; margin: 0 auto 1.25rem;
+    animation: popIn .5s cubic-bezier(.175,.885,.32,1.275);
+  }
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  @media (max-width: 960px) {
+    .signup-wrap { grid-template-columns: 1fr; }
+    .signup-visual { display: none; }
+    .signup-form-panel { min-height: 100vh; }
+  }
+  @media (max-width: 480px) {
+    .form-row { grid-template-columns: 1fr; }
+    .social-row { flex-direction: column; }
+    .signup-form-panel { padding: 2rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="signup-wrap">
+
+  <!-- ══ LEFT — FORM PANEL ══ -->
+  <main class="signup-form-panel">
+    <div class="signup-form-box">
+
+      <a href="index.html" class="form-logo">
+        <div class="form-logo-mark">In</div>
+        <span class="form-logo-text">Incorpor<em>a</em></span>
+      </a>
+
+      <h1 class="form-heading">Create your account</h1>
+      <p class="form-subhead">Join 12,000+ founders — set up in under 3 minutes.</p>
+
+      <!-- Progress indicator -->
+      <div class="mini-steps" id="mini-steps">
+        <div class="mini-step active" id="ms-1"></div>
+        <div class="mini-step" id="ms-2"></div>
+        <div class="mini-step" id="ms-3"></div>
+      </div>
+
+      <!-- Social signup (panel 1 only) -->
+      <div id="social-section">
+        <div class="social-row">
+          <button class="btn-social-login social-signup-btn" data-provider="Google" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.1C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.61H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.39l3.98-3.1z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.61l3.98 3.1C6.22 6.86 8.87 4.75 12 4.75z"/></svg>
+            Continue with Google
+          </button>
+          <button class="btn-social-login social-signup-btn" data-provider="Microsoft" type="button">
+            <svg width="15" height="15" viewBox="0 0 21 21"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
+            Microsoft
+          </button>
+        </div>
+        <div class="or-divider">or sign up with email</div>
+      </div>
+
+      <!-- ── PANEL 1: Account Details ── -->
+      <div class="su-panel active" id="panel-1">
+        <div class="form-row">
+          <div class="inp-group">
+            <label class="inp-label" for="s-fname">First Name</label>
+            <div class="inp-wrap">
+              <span class="inp-icon">👤</span>
+              <input id="s-fname" type="text" class="inp-field" placeholder="First name">
+            </div>
+            <div class="inp-error" id="e-fname">Required.</div>
+          </div>
+          <div class="inp-group">
+            <label class="inp-label" for="s-lname">Last Name</label>
+            <div class="inp-wrap">
+              <span class="inp-icon">👤</span>
+              <input id="s-lname" type="text" class="inp-field" placeholder="Last name">
+            </div>
+            <div class="inp-error" id="e-lname">Required.</div>
+          </div>
+        </div>
+        <div class="inp-group">
+          <label class="inp-label" for="s-email">Email Address</label>
+          <div class="inp-wrap">
+            <span class="inp-icon">✉️</span>
+            <input id="s-email" type="email" class="inp-field" placeholder="you@company.com">
+          </div>
+          <div class="inp-error" id="e-email">Enter a valid email address.</div>
+        </div>
+        <div class="inp-group">
+          <label class="inp-label" for="s-phone">Phone Number</label>
+          <div class="inp-wrap">
+            <span class="inp-icon">📱</span>
+            <input id="s-phone" type="tel" class="inp-field" placeholder="+44 7xxx xxxxxx or +1 555 xxx xxxx">
+          </div>
+        </div>
+        <div class="inp-group">
+          <label class="inp-label" for="s-pwd">Password</label>
+          <div class="inp-wrap">
+            <span class="inp-icon">🔑</span>
+            <input id="s-pwd" type="password" class="inp-field" placeholder="Create a strong password">
+            <button type="button" class="inp-toggle">👁️</button>
+          </div>
+          <div class="pwd-strength">
+            <div class="strength-bar">
+              <div class="strength-seg" id="ss-1"></div>
+              <div class="strength-seg" id="ss-2"></div>
+              <div class="strength-seg" id="ss-3"></div>
+              <div class="strength-seg" id="ss-4"></div>
+            </div>
+            <span class="strength-label" id="strength-lbl">Enter a password</span>
+          </div>
+          <div class="inp-error" id="e-pwd">Password must be at least 8 characters.</div>
+        </div>
+        <div class="inp-group">
+          <label class="inp-label" for="s-pwd2">Confirm Password</label>
+          <div class="inp-wrap">
+            <span class="inp-icon">🔑</span>
+            <input id="s-pwd2" type="password" class="inp-field" placeholder="Repeat password">
+            <button type="button" class="inp-toggle">👁️</button>
+          </div>
+          <div class="inp-error" id="e-pwd2">Passwords do not match.</div>
+        </div>
+
+        <button class="btn-next-panel panel-nav-btn" data-panel="2" type="button">
+          <span class="btn-lbl">Continue →</span>
+          <div class="btn-loader"></div>
+        </button>
+
+        <div class="signin-link">Already have an account? <a href="login.html">Sign in</a></div>
+      </div>
+
+      <!-- ── PANEL 2: Business Info ── -->
+      <div class="su-panel" id="panel-2">
+        <div class="inp-group">
+          <label class="inp-label" for="s-company">Company Name (Optional)</label>
+          <div class="inp-wrap">
+            <span class="inp-icon">🏢</span>
+            <input id="s-company" type="text" class="inp-field" placeholder="e.g. Acme Ventures Ltd">
+          </div>
+          <div class="inp-hint">Leave blank if you haven't chosen a name yet.</div>
+        </div>
+        <div class="inp-group">
+          <label class="inp-label" for="s-country">Country of Residence</label>
+          <div class="inp-wrap">
+            <span class="inp-icon">🌍</span>
+            <select id="s-country" class="inp-field" style="padding-left:40px; -webkit-appearance:none;">
+              <option value="">Select your country</option>
+              <option>United Kingdom</option>
+              <option>United States</option>
+              <option>Pakistan</option>
+              <option>Germany</option>
+              <option>France</option>
+              <option>UAE</option>
+              <option>India</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="inp-error" id="e-country">Please select your country.</div>
+        </div>
+        <div class="inp-group">
+          <label class="inp-label">I'm interested in</label>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:2px;">
+            <label style="display:flex;align-items:center;gap:7px;padding:9px 14px;border:1.5px solid #e2e8f0;border-radius:8px;cursor:pointer;font-size:.83rem;transition:var(--transition);">
+              <input type="checkbox" style="accent-color:var(--gold);"> 🇬🇧 UK LTD
+            </label>
+            <label style="display:flex;align-items:center;gap:7px;padding:9px 14px;border:1.5px solid #e2e8f0;border-radius:8px;cursor:pointer;font-size:.83rem;transition:var(--transition);">
+              <input type="checkbox" style="accent-color:var(--gold);"> 🇺🇸 USA LLC
+            </label>
+            <label style="display:flex;align-items:center;gap:7px;padding:9px 14px;border:1.5px solid #e2e8f0;border-radius:8px;cursor:pointer;font-size:.83rem;transition:var(--transition);">
+              <input type="checkbox" style="accent-color:var(--gold);"> 📮 Virtual Address
+            </label>
+            <label style="display:flex;align-items:center;gap:7px;padding:9px 14px;border:1.5px solid #e2e8f0;border-radius:8px;cursor:pointer;font-size:.83rem;transition:var(--transition);">
+              <input type="checkbox" style="accent-color:var(--gold);"> ⚖️ Legal Advisory
+            </label>
+          </div>
+        </div>
+        <div class="inp-group">
+          <label class="inp-label" for="s-hear">How did you hear about us?</label>
+          <div class="inp-wrap">
+            <span class="inp-icon">📣</span>
+            <select id="s-hear" class="inp-field" style="padding-left:40px;-webkit-appearance:none;">
+              <option value="">Select an option</option>
+              <option>Google Search</option>
+              <option>LinkedIn</option>
+              <option>Twitter / X</option>
+              <option>Referral from a friend</option>
+              <option>YouTube</option>
+              <option>Podcast</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel-nav">
+          <button class="btn-back-panel panel-nav-btn" data-panel="1" type="button">← Back</button>
+          <button class="btn-next-panel panel-nav-btn" data-panel="3" type="button">
+            <span class="btn-lbl">Continue →</span>
+            <div class="btn-loader"></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── PANEL 3: Plan & Terms ── -->
+      <div class="su-panel" id="panel-3">
+        <p style="font-size:.78rem;font-weight:600;color:var(--navy);letter-spacing:.5px;text-transform:uppercase;margin-bottom:.75rem;">Select Your Plan</p>
+        <div class="plan-pills">
+          <label class="plan-pill">
+            <input type="radio" name="su-plan" value="free" checked>
+            <div class="plan-pill-icon">🆓</div>
+            <div class="plan-pill-body">
+              <div class="plan-pill-name">Free Account</div>
+              <div class="plan-pill-desc">Explore the portal, get quotes, track orders</div>
+            </div>
+            <div class="plan-pill-price">£0</div>
+          </label>
+          <label class="plan-pill">
+            <input type="radio" name="su-plan" value="pro">
+            <div class="plan-pill-icon">⭐</div>
+            <div class="plan-pill-body">
+              <div class="plan-pill-name">Professional</div>
+              <div class="plan-pill-desc">Includes formation + virtual address + compliance</div>
+            </div>
+            <div class="plan-pill-price">£99+</div>
+          </label>
+          <label class="plan-pill">
+            <input type="radio" name="su-plan" value="elite">
+            <div class="plan-pill-icon">👑</div>
+            <div class="plan-pill-body">
+              <div class="plan-pill-name">Elite</div>
+              <div class="plan-pill-desc">Full-service + dedicated manager + legal counsel</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+              <div class="plan-pill-price">£199+</div>
+              <span class="plan-pill-badge">POPULAR</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="terms-wrap">
+          <input type="checkbox" id="su-terms">
+          <label for="su-terms">I agree to Incorpora's <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>, and consent to receive service-related communications.</label>
+        </div>
+        <div class="inp-error" id="e-terms" style="margin-bottom:.75rem;">You must accept the terms to continue.</div>
+
+        <div class="terms-wrap">
+          <input type="checkbox" id="su-marketing">
+          <label for="su-marketing">I'd like to receive updates, offers, and legal tips from Incorpora (optional).</label>
+        </div>
+
+        <div class="panel-nav" style="margin-top:1rem;">
+          <button class="btn-back-panel panel-nav-btn" data-panel="2" type="button">← Back</button>
+          <button class="btn-next-panel" id="su-submit-btn" type="button">
+            <span class="btn-lbl">🚀 Create Account</span>
+            <div class="btn-loader"></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── SUCCESS ── -->
+      <div id="signup-success" style="display:none;">
+        <div class="success-ring">✓</div>
+        <h2 style="font-size:1.6rem;margin-bottom:.5rem;">Welcome to Incorpora!</h2>
+        <p style="color:var(--slate);font-size:.9rem;max-width:340px;margin:0 auto 1.75rem;line-height:1.7;">Your account has been created. Check your email to verify your address, then access your dashboard.</p>
+        <div style="background:rgba(200,168,75,0.07);border:1px solid rgba(200,168,75,0.2);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1.75rem;font-size:.85rem;color:var(--slate);">
+          📬 A confirmation email has been sent to <strong id="confirmed-email" style="color:var(--navy);"></strong>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <a href="portal.html" class="btn-next-panel" style="max-width:220px;text-decoration:none;">Go to Dashboard →</a>
+          <a href="uk-ltd.html" style="padding:12px 20px;border:1.5px solid rgba(200,168,75,0.35);border-radius:var(--radius);color:var(--gold);font-weight:600;font-size:.875rem;text-decoration:none;display:flex;align-items:center;">Register Company</a>
+        </div>
+      </div>
+
+      <div class="security-badge">
+        <span>🔒</span> 256-bit SSL &nbsp;·&nbsp; GDPR Compliant &nbsp;·&nbsp; No card required
+      </div>
+    </div>
+  </main>
+
+  <!-- ══ RIGHT — VISUAL PANEL ══ -->
+  <aside class="signup-visual">
+    <div class="signup-visual-grid"></div>
+    <div class="signup-glow"></div>
+    <div class="signup-visual-content">
+      <div class="hero-badge" style="margin-bottom:1.75rem; display:inline-flex;">
+        <span class="hero-badge-dot"></span> Trusted by 12,000+ Founders
+      </div>
+      <h2>Your business deserves<br>a <span>professional start</span></h2>
+      <p>From registration to compliance, Incorpora handles the legal complexity so you can focus on building what matters.</p>
+
+      <div class="visual-testimonial">
+        <div class="vt-stars">★★★★★</div>
+        <p class="vt-text">"I was operating as a sole trader for years. Incorpora helped me go limited in under 48 hours — the whole process was surprisingly painless."</p>
+        <div class="vt-author">
+          <div class="vt-avatar">JM</div>
+          <div>
+            <div class="vt-name">James Malone</div>
+            <div class="vt-title">Creative Director · Manchester, UK</div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="visual-checklist">
+        <li>Companies House registered agent since 2015</li>
+        <li>Formations in 50 US states & UK jurisdictions</li>
+        <li>AML/KYC compliant — FCA registered</li>
+        <li>24/7 client portal access & document storage</li>
+        <li>Dedicated account manager on Elite plans</li>
+      </ul>
+    </div>
+  </aside>
+
+</div>
+
+<script src="js/main.js"></script>
+<script>
+// ── STEP ENGINE ──
+let currentPanel = 1;
+const totalPanels = 3;
+
+function goPanel(n) {
+  if (n > currentPanel && !validatePanel(currentPanel)) return;
+
+  // Hide social row after panel 1
+  document.getElementById('social-section').style.display = n === 1 ? 'block' : 'none';
+
+  document.getElementById(`panel-${currentPanel}`).classList.remove('active');
+  currentPanel = n;
+  document.getElementById(`panel-${currentPanel}`).classList.add('active');
+
+  // Update mini steps
+  for (let i = 1; i <= totalPanels; i++) {
+    const el = document.getElementById(`ms-${i}`);
+    el.classList.remove('active', 'done');
+    if (i < currentPanel)      el.classList.add('done');
+    else if (i === currentPanel) el.classList.add('active');
+  }
+
+  document.querySelector('.signup-form-box').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function validatePanel(p) {
+  if (p === 1) {
+    let ok = true;
+    const fn = document.getElementById('s-fname');
+    const ln = document.getElementById('s-lname');
+    const em = document.getElementById('s-email');
+    const pw = document.getElementById('s-pwd');
+    const p2 = document.getElementById('s-pwd2');
+
+    [[fn, 'e-fname', v => v.trim()],
+     [ln, 'e-lname', v => v.trim()],
+     [em, 'e-email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],
+     [pw, 'e-pwd',   v => v.length >= 8],
+    ].forEach(([field, errId, check]) => {
+      const err = document.getElementById(errId);
+      if (!check(field.value)) {
+        field.classList.add('has-error'); err.classList.add('show'); ok = false;
+      } else {
+        field.classList.remove('has-error'); err.classList.remove('show');
+      }
+    });
+
+    const p2err = document.getElementById('e-pwd2');
+    if (pw.value && p2.value !== pw.value) {
+      p2.classList.add('has-error'); p2err.classList.add('show'); ok = false;
+    } else { p2.classList.remove('has-error'); p2err.classList.remove('show'); }
+
+    if (!ok) { window.showToast('Please complete all required fields.', 'warning'); }
+    return ok;
+  }
+  if (p === 2) {
+    const c = document.getElementById('s-country');
+    const err = document.getElementById('e-country');
+    if (!c.value) { c.classList.add('has-error'); err.classList.add('show'); window.showToast('Please select your country.','warning'); return false; }
+    c.classList.remove('has-error'); err.classList.remove('show'); return true;
+  }
+  return true;
+}
+
+function submitSignup() {
+  const terms = document.getElementById('su-terms');
+  const termsErr = document.getElementById('e-terms');
+  if (!terms.checked) { termsErr.classList.add('show'); window.showToast('Please accept the terms of service.','warning'); return; }
+  termsErr.classList.remove('show');
+
+  const btn = document.getElementById('su-submit-btn');
+  btn.classList.add('loading');
+  setTimeout(() => {
+    btn.classList.remove('loading');
+    // Show panels & success
+    document.getElementById(`panel-${currentPanel}`).classList.remove('active');
+    document.getElementById('social-section').style.display = 'none';
+    document.querySelector('.mini-steps').style.display = 'none';
+    document.querySelector('.form-heading').style.display = 'none';
+    document.querySelector('.form-subhead').style.display = 'none';
+    const email = document.getElementById('s-email').value;
+    document.getElementById('confirmed-email').textContent = email;
+    document.getElementById('signup-success').style.display = 'block';
+    window.showToast('Account created! Welcome to Incorpora 🎉','success');
+  }, 2000);
+}
+
+// ── PASSWORD STRENGTH ──
+function checkStrength(val) {
+  const segs = [1,2,3,4].map(i => document.getElementById(`ss-${i}`));
+  const lbl  = document.getElementById('strength-lbl');
+  let score  = 0;
+  if (val.length >= 8)          score++;
+  if (/[A-Z]/.test(val))        score++;
+  if (/[0-9]/.test(val))        score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+
+  const colors = ['', '#e53e3e', '#ed8936', '#48bb78', '#38a169'];
+  const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+  segs.forEach((s, i) => { s.style.background = i < score ? colors[score] : '#e2e8f0'; });
+  lbl.textContent = val.length ? labels[score] || 'Too weak' : 'Enter a password';
+  lbl.style.color = colors[score] || 'var(--slate-light)';
+}
+
+// ── HELPERS ──
+function togglePwd(id, btn) {
+  const f = document.getElementById(id);
+  if (f.type === 'password') { f.type = 'text'; btn.textContent = '🙈'; }
+  else { f.type = 'password'; btn.textContent = '👁️'; }
+}
+function showToast(msg, type) { window.showToast(msg, type); }
+</script>
+</body>
+</html>

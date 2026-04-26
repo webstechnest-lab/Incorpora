@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USA LLC Formation — Incorpora</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">In</div>
+      <span class="nav-logo-text">Incorpor<span>a</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="uk-ltd.html">UK LTD</a></li>
+      <li><a href="usa-llc.html">USA LLC</a></li>
+      <li><a href="address.html">Virtual Address</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="btn-nav-login">Sign In</a>
+      <a href="signup.html" class="btn-nav-signup">Get Started</a>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="uk-ltd.html">UK LTD Registration</a>
+    <a href="usa-llc.html">USA LLC Formation</a>
+    <a href="address.html">Virtual Address</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Sign In</a>
+    <a href="signup.html">Get Started →</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-grid"></div>
+  <div class="page-header-inner">
+    <div class="hero-badge" style="margin:0 auto 1.5rem; width:fit-content;">
+      <span class="hero-badge-dot"></span> 🇺🇸 USA LLC Formation
+    </div>
+    <h1 class="page-header-title" style="font-size:clamp(2rem,4vw,3rem);">Form Your US LLC<br>in Any State</h1>
+    <p class="page-header-subtitle">Complete LLC formation with Articles of Organization, EIN, Operating Agreement, and registered agent service.</p>
+    <div style="display:flex; gap:2rem; justify-content:center; margin-top:2rem; flex-wrap:wrap;">
+      <div style="color:rgba(255,255,255,0.6); font-size:0.875rem; display:flex; align-items:center; gap:6px;"><span style="color:var(--gold)">✓</span> Articles of Organization</div>
+      <div style="color:rgba(255,255,255,0.6); font-size:0.875rem; display:flex; align-items:center; gap:6px;"><span style="color:var(--gold)">✓</span> EIN Registration</div>
+      <div style="color:rgba(255,255,255,0.6); font-size:0.875rem; display:flex; align-items:center; gap:6px;"><span style="color:var(--gold)">✓</span> Operating Agreement</div>
+      <div style="color:rgba(255,255,255,0.6); font-size:0.875rem; display:flex; align-items:center; gap:6px;"><span style="color:var(--gold)">✓</span> Registered Agent (1yr)</div>
+    </div>
+  </div>
+</div>
+
+<!-- STATE PICKER -->
+<section style="background:var(--white); padding:3rem 2rem; border-bottom:1px solid rgba(200,168,75,0.1);">
+  <div style="max-width:860px; margin:0 auto; text-align:center;">
+    <p style="font-size:0.85rem; color:var(--slate); margin-bottom:1.25rem; font-weight:500; letter-spacing:0.5px; text-transform:uppercase;">Popular Formation States</p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+      <div style="padding:10px 20px; border:2px solid var(--gold); background:rgba(200,168,75,0.05); border-radius:8px; cursor:pointer; font-weight:600; font-size:0.875rem; color:var(--navy);">🌵 Wyoming</div>
+      <div style="padding:10px 20px; border:1.5px solid #e2e8f0; border-radius:8px; cursor:pointer; font-weight:500; font-size:0.875rem; color:var(--slate);">💼 Delaware</div>
+      <div style="padding:10px 20px; border:1.5px solid #e2e8f0; border-radius:8px; cursor:pointer; font-weight:500; font-size:0.875rem; color:var(--slate);">🌞 Florida</div>
+      <div style="padding:10px 20px; border:1.5px solid #e2e8f0; border-radius:8px; cursor:pointer; font-weight:500; font-size:0.875rem; color:var(--slate);">🏙️ New York</div>
+      <div style="padding:10px 20px; border:1.5px solid #e2e8f0; border-radius:8px; cursor:pointer; font-weight:500; font-size:0.875rem; color:var(--slate);">🌴 New Mexico</div>
+      <div style="padding:10px 20px; border:1.5px solid #e2e8f0; border-radius:8px; cursor:pointer; font-weight:500; font-size:0.875rem; color:var(--slate);">☀️ Texas</div>
+    </div>
+  </div>
+</section>
+
+<section class="form-section">
+  <div class="form-container" id="usa-llc-form">
+
+    <div class="form-progress">
+      <div class="progress-step active"><div class="progress-dot">1</div><span class="progress-label">LLC Info</span></div>
+      <div class="progress-step"><div class="progress-dot">2</div><span class="progress-label">Members</span></div>
+      <div class="progress-step"><div class="progress-dot">3</div><span class="progress-label">Management</span></div>
+      <div class="progress-step"><div class="progress-dot">4</div><span class="progress-label">Address</span></div>
+      <div class="progress-step"><div class="progress-dot">5</div><span class="progress-label">Documents</span></div>
+      <div class="progress-step"><div class="progress-dot">6</div><span class="progress-label">Compliance</span></div>
+      <div class="progress-step"><div class="progress-dot">7</div><span class="progress-label">Payment</span></div>
+    </div>
+
+    <div class="form-card">
+
+      <!-- STEP 1 -->
+      <div class="form-step active">
+        <h2 class="form-step-title">LLC Information</h2>
+        <p class="form-step-desc">Enter the details for your new US Limited Liability Company. We'll file the Articles of Organization with the state.</p>
+
+        <div class="form-section-header">
+          <div class="form-section-icon">🏢</div>
+          <span class="form-section-title">Company Details</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label">LLC Name <span class="required">*</span></label>
+            <input type="text" class="form-input" placeholder="e.g. Acme Ventures" required>
+            <span class="form-error"></span>
+            <span class="form-hint">Do not include "LLC" — we'll add it automatically based on your chosen state.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Formation State <span class="required">*</span></label>
+            <select class="form-select" required>
+              <option value="">Select state</option>
+              <option value="WY">Wyoming</option>
+              <option value="DE">Delaware</option>
+              <option value="NM">New Mexico</option>
+              <option value="FL">Florida</option>
+              <option value="TX">Texas</option>
+              <option value="NY">New York</option>
+              <option value="CA">California</option>
+              <option value="NV">Nevada</option>
+              <option value="other">Other State</option>
+            </select>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">LLC Designator</label>
+            <select class="form-select">
+              <option>LLC</option>
+              <option>L.L.C.</option>
+              <option>Limited Liability Company</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Alternative Name (if first is taken)</label>
+            <input type="text" class="form-input" placeholder="Second choice name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Formation Date</label>
+            <select class="form-select">
+              <option>As soon as possible</option>
+              <option>Specific date (specify in notes)</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Business Purpose <span class="required">*</span></label>
+            <select class="form-select" required>
+              <option value="">Select primary business purpose</option>
+              <option>Technology / Software</option>
+              <option>E-Commerce / Retail</option>
+              <option>Consulting / Professional Services</option>
+              <option>Real Estate</option>
+              <option>Import / Export</option>
+              <option>Marketing / Advertising</option>
+              <option>Media / Content Creation</option>
+              <option>Any lawful business purpose</option>
+            </select>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Business Description <span class="required">*</span></label>
+            <textarea class="form-textarea" rows="3" placeholder="Briefly describe what your LLC will do..." required></textarea>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">LLC Duration</label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="llc-duration" value="perpetual" checked><span>Perpetual (no end date)</span></label>
+              <label class="radio-option"><input type="radio" name="llc-duration" value="fixed"><span>Fixed term</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <div></div>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span class="form-step-counter">Step 1 of 7</span>
+            <button class="btn-form-next">Continue → Members</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: MEMBERS -->
+      <div class="form-step">
+        <h2 class="form-step-title">Member Information</h2>
+        <p class="form-step-desc">LLC members are the owners of the company. A single-member LLC is allowed in all US states.</p>
+
+        <div class="form-section-header">
+          <div class="form-section-icon">👤</div>
+          <span class="form-section-title">Member 1 (Primary)</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label">Member Type <span class="required">*</span></label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="member-type" value="individual" checked><span>Individual Person</span></label>
+              <label class="radio-option"><input type="radio" name="member-type" value="entity"><span>Corporate Entity</span></label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">First Name <span class="required">*</span></label>
+            <input type="text" class="form-input" placeholder="First name" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name <span class="required">*</span></label>
+            <input type="text" class="form-input" placeholder="Last name" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address <span class="required">*</span></label>
+            <input type="email" class="form-input" placeholder="member@email.com" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number <span class="required">*</span></label>
+            <input type="tel" class="form-input" placeholder="+1 555 xxx xxxx" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Country of Residence <span class="required">*</span></label>
+            <select class="form-select" required>
+              <option value="">Select country</option>
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Pakistan</option>
+              <option>Germany</option>
+              <option>UAE</option>
+              <option>India</option>
+              <option>Other</option>
+            </select>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ownership Percentage <span class="required">*</span></label>
+            <input type="number" class="form-input" placeholder="e.g. 100" min="1" max="100" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Capital Contribution (USD)</label>
+            <input type="number" class="form-input" placeholder="e.g. 1000">
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Residential Address <span class="required">*</span></label>
+            <input type="text" class="form-input" placeholder="Full address" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">City <span class="required">*</span></label>
+            <input type="text" class="form-input" placeholder="City" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">State / Province</label>
+            <input type="text" class="form-input" placeholder="State or province">
+          </div>
+          <div class="form-group">
+            <label class="form-label">ZIP / Postal Code</label>
+            <input type="text" class="form-input" placeholder="ZIP code">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Country</label>
+            <input type="text" class="form-input" placeholder="Country">
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem; padding:1.25rem; background:rgba(200,168,75,0.05); border:1px dashed rgba(200,168,75,0.3); border-radius:var(--radius); text-align:center; cursor:pointer; color:var(--gold); font-weight:500; font-size:0.9rem;">
+          + Add Another Member
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-form-back">← Back</button>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span class="form-step-counter">Step 2 of 7</span>
+            <button class="btn-form-next">Continue → Management</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: MANAGEMENT -->
+      <div class="form-step">
+        <h2 class="form-step-title">Management Structure</h2>
+        <p class="form-step-desc">Define how your LLC will be managed. This information goes into your Operating Agreement.</p>
+
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label">Management Type <span class="required">*</span></label>
+            <div class="radio-group" style="flex-direction:column; gap:0.75rem;">
+              <label class="radio-option" style="flex:unset;">
+                <input type="radio" name="mgmt-type" value="member-managed" checked>
+                <span><strong>Member-Managed</strong> — All members participate in management (most common for small LLCs)</span>
+              </label>
+              <label class="radio-option" style="flex:unset;">
+                <input type="radio" name="mgmt-type" value="manager-managed">
+                <span><strong>Manager-Managed</strong> — Designated manager(s) run the LLC (investors remain passive)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tax Classification <span class="required">*</span></label>
+            <select class="form-select" required>
+              <option value="">Select tax treatment</option>
+              <option value="disregarded">Disregarded Entity (Single-Member)</option>
+              <option value="partnership">Partnership (Multi-Member)</option>
+              <option value="s-corp">S-Corporation Election</option>
+              <option value="c-corp">C-Corporation Election</option>
+            </select>
+            <span class="form-error"></span>
+            <span class="form-hint">Most non-US residents choose Disregarded Entity or Partnership.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fiscal Year End</label>
+            <select class="form-select">
+              <option>December 31 (Calendar Year)</option>
+              <option>March 31</option>
+              <option>June 30</option>
+              <option>September 30</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">Voting Rights Allocation <span class="required">*</span></label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="voting" value="proportional" checked><span>Proportional to ownership %</span></label>
+              <label class="radio-option"><input type="radio" name="voting" value="equal"><span>Equal per member</span></label>
+              <label class="radio-option"><input type="radio" name="voting" value="custom"><span>Custom (specify in notes)</span></label>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">Profit/Loss Distribution</label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="profit" value="proportional" checked><span>Proportional to ownership</span></label>
+              <label class="radio-option"><input type="radio" name="profit" value="equal"><span>Equal distribution</span></label>
+              <label class="radio-option"><input type="radio" name="profit" value="custom"><span>Custom arrangement</span></label>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">Registered Agent Preference</label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="ra" value="incorpora" checked><span>Use Incorpora as Registered Agent (included)</span></label>
+              <label class="radio-option"><input type="radio" name="ra" value="own"><span>I have my own registered agent</span></label>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">Special Provisions / Notes</label>
+            <textarea class="form-textarea" rows="3" placeholder="Any specific provisions to include in the Operating Agreement..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-form-back">← Back</button>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span class="form-step-counter">Step 3 of 7</span>
+            <button class="btn-form-next">Continue → Address</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: ADDRESS -->
+      <div class="form-step">
+        <h2 class="form-step-title">Principal Office & Addresses</h2>
+        <p class="form-step-desc">Every LLC needs a principal office address and a registered agent address within the formation state.</p>
+
+        <div class="form-section-header">
+          <div class="form-section-icon">🏢</div>
+          <span class="form-section-title">Principal Office Address</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label">Address Type <span class="required">*</span></label>
+            <div class="radio-group" style="flex-direction:column; gap:0.75rem;">
+              <label class="radio-option" style="flex:unset;"><input type="radio" name="us-addr" value="incorpora" checked><span>Use Incorpora's Wyoming address (included with formation)</span></label>
+              <label class="radio-option" style="flex:unset;"><input type="radio" name="us-addr" value="own"><span>Use my own US address</span></label>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Street Address <span class="required">*</span></label>
+            <input type="text" class="form-input" value="1309 Coffeen Avenue STE 1200" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">City <span class="required">*</span></label>
+            <input type="text" class="form-input" value="Sheridan" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">State <span class="required">*</span></label>
+            <input type="text" class="form-input" value="Wyoming" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">ZIP Code <span class="required">*</span></label>
+            <input type="text" class="form-input" value="82801" required>
+            <span class="form-error"></span>
+          </div>
+        </div>
+
+        <hr class="form-divider">
+        <div class="form-section-header">
+          <div class="form-section-icon">📬</div>
+          <span class="form-section-title">Mailing Address (if different)</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <div class="checkbox-group">
+              <input type="checkbox" id="same-mailing" checked>
+              <label class="checkbox-label" for="same-mailing">Same as principal office address</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-form-back">← Back</button>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span class="form-step-counter">Step 4 of 7</span>
+            <button class="btn-form-next">Continue → Documents</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5: DOCUMENTS -->
+      <div class="form-step">
+        <h2 class="form-step-title">Identity Verification</h2>
+        <p class="form-step-desc">Upload identity documents for all LLC members. Required for KYC/AML compliance and EIN application.</p>
+
+        <div class="form-section-header">
+          <div class="form-section-icon">🪪</div>
+          <span class="form-section-title">Member 1 — Government ID</span>
+        </div>
+        <div class="form-group full" style="margin-bottom:1.5rem;">
+          <label class="form-label">Passport, Driver's License, or State ID <span class="required">*</span></label>
+          <div class="upload-zone">
+            <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+            <div class="upload-icon">🪪</div>
+            <div class="upload-text"><strong>Click to upload</strong> or drag and drop</div>
+            <div class="upload-size">Clear scan or photo — PDF, JPG, PNG — Max 10MB</div>
+          </div>
+          <div class="uploaded-files"></div>
+        </div>
+
+        <div class="form-section-header">
+          <div class="form-section-icon">🌐</div>
+          <span class="form-section-title">ITIN / SSN Information</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label">Do you have a US SSN or ITIN? <span class="required">*</span></label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="ssn" value="yes"><span>Yes, I have SSN/ITIN</span></label>
+              <label class="radio-option"><input type="radio" name="ssn" value="no" checked><span>No — apply for EIN without SSN/ITIN</span></label>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Passport / ID Number (for EIN application) <span class="required">*</span></label>
+            <input type="text" class="form-input" placeholder="Passport number" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Passport Country of Issue <span class="required">*</span></label>
+            <select class="form-select" required>
+              <option value="">Select country</option>
+              <option>United Kingdom</option>
+              <option>Pakistan</option>
+              <option>Germany</option>
+              <option>UAE</option>
+              <option>India</option>
+              <option>Other</option>
+            </select>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Passport Expiry Date</label>
+            <input type="date" class="form-input">
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-form-back">← Back</button>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span class="form-step-counter">Step 5 of 7</span>
+            <button class="btn-form-next">Continue → Compliance</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6: COMPLIANCE -->
+      <div class="form-step">
+        <h2 class="form-step-title">Compliance & Declarations</h2>
+        <p class="form-step-desc">Required compliance information for US regulatory purposes including FinCEN Beneficial Ownership reporting (BOI).</p>
+
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label">Primary source of business funds <span class="required">*</span></label>
+            <select class="form-select" required>
+              <option value="">Select source</option>
+              <option>Personal savings / income</option>
+              <option>Business revenue</option>
+              <option>Investment capital</option>
+              <option>Loan / credit facility</option>
+              <option>Inheritance / gift</option>
+              <option>Sale of assets</option>
+            </select>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Expected annual US revenue (Year 1) <span class="required">*</span></label>
+            <select class="form-select" required>
+              <option value="">Select range</option>
+              <option>$0 – $10,000</option>
+              <option>$10,001 – $50,000</option>
+              <option>$50,001 – $100,000</option>
+              <option>$100,001 – $500,000</option>
+              <option>Over $500,000</option>
+            </select>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Are any members US citizens or green card holders? <span class="required">*</span></label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="us-citizen" value="no" checked><span>No — all members are non-US persons</span></label>
+              <label class="radio-option"><input type="radio" name="us-citizen" value="yes"><span>Yes (at least one member is a US person)</span></label>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">FinCEN Beneficial Ownership (BOI) Report <span class="required">*</span></label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="boi" value="incorpora" checked><span>File BOI report on my behalf (included)</span></label>
+              <label class="radio-option"><input type="radio" name="boi" value="self"><span>I will file the BOI report myself</span></label>
+            </div>
+            <span class="form-hint">Most LLCs must file a BOI report with FinCEN. Non-compliance carries significant penalties.</span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Is the LLC connected to a US FATCA-reportable entity? <span class="required">*</span></label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="fatca" value="no" checked><span>No</span></label>
+              <label class="radio-option"><input type="radio" name="fatca" value="yes"><span>Yes (provide details)</span></label>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Additional Instructions</label>
+            <textarea class="form-textarea" rows="3" placeholder="Any special requirements or questions for our team..."></textarea>
+          </div>
+          <div class="form-group full">
+            <div class="checkbox-group">
+              <input type="checkbox" id="terms-llc" required>
+              <label class="checkbox-label" for="terms-llc">I declare that all information provided is true and accurate. I understand that making false statements is a federal offence under US law. <span class="required">*</span></label>
+            </div>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group full">
+            <div class="checkbox-group">
+              <input type="checkbox" id="privacy-llc">
+              <label class="checkbox-label" for="privacy-llc">I agree to Incorpora's Privacy Policy and Terms of Service.</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-form-back">← Back</button>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span class="form-step-counter">Step 6 of 7</span>
+            <button class="btn-form-next">Continue → Payment</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7: PAYMENT -->
+      <div class="form-step">
+        <h2 class="form-step-title">Select Plan & Complete Payment</h2>
+        <p class="form-step-desc">All plans include LLC formation, Articles of Organization, and Registered Agent for the first year.</p>
+
+        <div class="plan-cards">
+          <div class="plan-card">
+            <div class="plan-name">Starter</div>
+            <div class="plan-price-val">$99</div>
+            <div class="plan-price-per">one-time payment</div>
+            <ul class="plan-features">
+              <li>Articles of Organization</li>
+              <li>Registered Agent (1 yr)</li>
+              <li>Operating Agreement</li>
+              <li>EIN Registration</li>
+              <li>Digital delivery</li>
+            </ul>
+          </div>
+          <div class="plan-card selected" style="position:relative;">
+            <span class="plan-popular">MOST POPULAR</span>
+            <div class="plan-name">Professional</div>
+            <div class="plan-price-val">$199</div>
+            <div class="plan-price-per">one-time payment</div>
+            <ul class="plan-features">
+              <li>Everything in Starter</li>
+              <li>US Virtual Address (1 yr)</li>
+              <li>BOI / FinCEN filing</li>
+              <li>Bank account intro</li>
+              <li>Priority processing</li>
+              <li>Compliance reminders</li>
+            </ul>
+          </div>
+          <div class="plan-card">
+            <div class="plan-name">Enterprise</div>
+            <div class="plan-price-val">$399</div>
+            <div class="plan-price-per">one-time payment</div>
+            <ul class="plan-features">
+              <li>Everything in Professional</li>
+              <li>Multi-state registration</li>
+              <li>Annual report filing</li>
+              <li>1hr legal consultation</li>
+              <li>Dedicated manager</li>
+              <li>Expedited processing</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="payment-fields">
+          <div class="form-section-header">
+            <div class="form-section-icon">💳</div>
+            <span class="form-section-title">Payment Details</span>
+          </div>
+          <div class="card-logos">
+            <span class="card-logo">VISA</span>
+            <span class="card-logo">MC</span>
+            <span class="card-logo">AMEX</span>
+            <span class="card-logo">PayPal</span>
+          </div>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label">Cardholder Name <span class="required">*</span></label>
+              <input type="text" class="form-input" placeholder="Name on card" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Card Number <span class="required">*</span></label>
+              <input type="text" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Expiry Date <span class="required">*</span></label>
+              <input type="text" class="form-input" placeholder="MM / YY" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">CVV <span class="required">*</span></label>
+              <input type="text" class="form-input" placeholder="123" maxlength="4" required>
+              <span class="form-error"></span>
+            </div>
+          </div>
+          <div class="order-summary">
+            <div class="order-row"><span>USA LLC Formation (Professional)</span><span>$199.00</span></div>
+            <div class="order-row"><span>Wyoming State Filing Fee</span><span>$100.00</span></div>
+            <div class="order-row"><span>Registered Agent (Year 1)</span><span>Included</span></div>
+            <div class="order-row total"><span>Total Due</span><span class="price">$299.00</span></div>
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-form-back">← Back</button>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span class="form-step-counter">Step 7 of 7</span>
+            <button class="btn-form-next">🔒 Submit & Pay</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <a href="index.html" class="nav-logo" style="margin-bottom:1rem; display:inline-flex;">
+        <div class="nav-logo-mark">In</div>
+        <span class="nav-logo-text">Incorpor<span>a</span></span>
+      </a>
+      <p class="footer-brand-desc">Professional company formation in the UK and USA.</p>
+    </div>
+    <div><p class="footer-col-title">Services</p><ul class="footer-links"><li><a href="uk-ltd.html">UK LTD</a></li><li><a href="usa-llc.html">USA LLC</a></li><li><a href="address.html">Virtual Address</a></li></ul></div>
+    <div><p class="footer-col-title">Company</p><ul class="footer-links"><li><a href="contact.html">Contact</a></li><li><a href="portal.html">Client Portal</a></li></ul></div>
+    <div><p class="footer-col-title">Legal</p><ul class="footer-links"><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p class="footer-bottom-text">© 2025 Incorpora Ltd. All rights reserved.</p></div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

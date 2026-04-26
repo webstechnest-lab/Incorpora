@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — Incorpora</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ── LOGIN-SPECIFIC OVERRIDES ── */
+  body { background: var(--navy); }
+
+  .login-wrap {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* LEFT PANEL — visual / brand */
+  .login-visual {
+    position: relative;
+    background: linear-gradient(160deg, #060f1d 0%, var(--navy-mid) 60%, #0d2040 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2.5rem;
+    overflow: hidden;
+  }
+  .login-visual-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(200,168,75,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,168,75,0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+  .login-glow {
+    position: absolute; top: 30%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, rgba(200,168,75,0.09) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: glow-pulse 5s ease-in-out infinite;
+  }
+  @keyframes glow-pulse {
+    0%,100% { opacity: .5; transform: translate(-50%,-50%) scale(1); }
+    50%      { opacity: 1;  transform: translate(-50%,-50%) scale(1.12); }
+  }
+  .login-visual-top { position: relative; z-index: 1; }
+  .login-visual-mid {
+    position: relative; z-index: 1;
+    max-width: 460px;
+  }
+  .login-visual-mid h2 {
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    color: var(--white);
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+  .login-visual-mid h2 span { color: var(--gold); }
+  .login-visual-mid p {
+    color: rgba(255,255,255,0.5);
+    font-size: .95rem;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  /* Feature pills */
+  .feature-pills { display: flex; flex-direction: column; gap: .75rem; }
+  .feature-pill {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(200,168,75,0.15);
+    border-radius: 12px;
+    padding: 14px 18px;
+    transition: var(--transition);
+  }
+  .feature-pill:hover { background: rgba(200,168,75,0.06); border-color: rgba(200,168,75,0.3); }
+  .pill-icon {
+    width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
+    background: rgba(200,168,75,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .pill-text strong {
+    display: block; color: var(--white); font-size: .85rem; margin-bottom: 2px;
+  }
+  .pill-text span { color: rgba(255,255,255,0.45); font-size: .78rem; }
+
+  /* Bottom stat row */
+  .login-visual-bottom {
+    position: relative; z-index: 1;
+    display: flex; gap: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 1.5rem;
+  }
+  .vis-stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700; color: var(--gold);
+  }
+  .vis-stat-lbl { font-size: .75rem; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+  /* RIGHT PANEL — form */
+  .login-form-panel {
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    padding: 3rem 2rem;
+  }
+  .login-form-box { width: 100%; max-width: 420px; }
+
+  /* Logo inside form */
+  .form-logo {
+    display: inline-flex; align-items: center; gap: 9px;
+    text-decoration: none; margin-bottom: 2.25rem;
+  }
+  .form-logo-mark {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 800; font-size: 16px; color: var(--navy);
+    letter-spacing: -1px;
+  }
+  .form-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700; color: var(--navy);
+  }
+  .form-logo-text em { color: var(--gold); font-style: normal; }
+
+  .form-heading { font-size: 1.75rem; color: var(--navy); margin-bottom: .4rem; }
+  .form-subheading { font-size: .9rem; color: var(--slate); margin-bottom: 2rem; }
+
+  /* Input group */
+  .inp-group { margin-bottom: 1.1rem; }
+  .inp-label {
+    display: block; font-size: .78rem; font-weight: 600;
+    color: var(--navy); letter-spacing: .5px; text-transform: uppercase;
+    margin-bottom: .45rem;
+  }
+  .inp-wrap { position: relative; }
+  .inp-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    font-size: .95rem; color: var(--slate-light); pointer-events: none;
+  }
+  .inp-field {
+    width: 100%; padding: 12px 14px 12px 42px;
+    border: 1.5px solid #e2e8f0; border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif; font-size: .9rem;
+    color: var(--navy); background: var(--white);
+    transition: var(--transition); outline: none;
+  }
+  .inp-field:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,168,75,0.12); }
+  .inp-field.has-error { border-color: #e53e3e; }
+  .inp-toggle {
+    position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer;
+    font-size: .85rem; color: var(--slate-light); transition: var(--transition);
+    padding: 4px;
+  }
+  .inp-toggle:hover { color: var(--gold); }
+  .inp-error { display: none; color: #e53e3e; font-size: .76rem; margin-top: 4px; }
+  .inp-error.show { display: block; }
+
+  /* Row: remember + forgot */
+  .login-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+  .remember-wrap { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+  .remember-wrap input { accent-color: var(--gold); width: 15px; height: 15px; }
+  .remember-wrap span { font-size: .83rem; color: var(--slate); }
+  .forgot-link {
+    font-size: .83rem; font-weight: 600; color: var(--gold);
+    text-decoration: none; transition: var(--transition);
+  }
+  .forgot-link:hover { opacity: .75; }
+
+  /* Submit button */
+  .btn-login {
+    width: 100%; padding: 14px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy); font-family: 'DM Sans', sans-serif;
+    font-size: .95rem; font-weight: 700; letter-spacing: .3px;
+    border: none; border-radius: var(--radius);
+    cursor: pointer; transition: var(--transition);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    position: relative; overflow: hidden;
+  }
+  .btn-login::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(255,255,255,0.15), transparent);
+    transform: translateX(-100%);
+    transition: transform .5s ease;
+  }
+  .btn-login:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(200,168,75,0.42); }
+  .btn-login:hover::after { transform: translateX(100%); }
+  .btn-login:active { transform: translateY(0); }
+
+  /* Loading state */
+  .btn-login.loading { pointer-events: none; opacity: .8; }
+  .btn-loader {
+    display: none; width: 18px; height: 18px;
+    border: 2px solid rgba(10,22,40,.25);
+    border-top-color: var(--navy);
+    border-radius: 50%; animation: spin .65s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .btn-login.loading .btn-label { display: none; }
+  .btn-login.loading .btn-loader { display: block; }
+
+  /* Divider */
+  .or-divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 1.5rem 0; color: var(--slate-light); font-size: .8rem;
+  }
+  .or-divider::before, .or-divider::after {
+    content: ''; flex: 1; height: 1px; background: #e2e8f0;
+  }
+
+  /* Social buttons */
+  .social-row { display: flex; gap: 10px; }
+  .btn-social-login {
+    flex: 1; padding: 11px 8px;
+    border: 1.5px solid #e2e8f0; border-radius: var(--radius);
+    background: var(--white); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: .83rem;
+    font-weight: 500; color: var(--navy); transition: var(--transition);
+  }
+  .btn-social-login:hover { border-color: var(--gold); background: rgba(200,168,75,0.03); }
+  .social-icon { font-size: 1rem; }
+
+  /* Footer link */
+  .form-footer-link {
+    text-align: center; margin-top: 1.75rem;
+    font-size: .875rem; color: var(--slate);
+  }
+  .form-footer-link a { color: var(--gold); font-weight: 600; text-decoration: none; }
+  .form-footer-link a:hover { text-decoration: underline; }
+
+  /* Security badge */
+  .security-badge {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    margin-top: 1.5rem; color: var(--slate-light); font-size: .77rem;
+  }
+  .security-badge span { font-size: .85rem; }
+
+  /* Toast override for light bg */
+  .toast { border-left-color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .login-wrap { grid-template-columns: 1fr; }
+    .login-visual { display: none; }
+    .login-form-panel { min-height: 100vh; }
+  }
+  @media (max-width: 480px) {
+    .login-form-panel { padding: 2rem 1.25rem; }
+    .social-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="login-wrap">
+
+  <!-- ══ LEFT — VISUAL PANEL ══ -->
+  <aside class="login-visual">
+    <div class="login-visual-grid"></div>
+    <div class="login-glow"></div>
+
+    <!-- top logo -->
+    <div class="login-visual-top">
+      <a href="index.html" style="display:inline-flex; align-items:center; gap:9px; text-decoration:none;">
+        <div style="width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:800;font-size:15px;color:var(--navy);">In</div>
+        <span style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--white);">Incorpor<span style="color:var(--gold);">a</span></span>
+      </a>
+    </div>
+
+    <!-- mid content -->
+    <div class="login-visual-mid">
+      <h2>Welcome back to your<br><span>Legal Command Centre</span></h2>
+      <p>Manage your UK and US companies, track compliance deadlines, download documents, and monitor your business health — all in one secure portal.</p>
+      <div class="feature-pills">
+        <div class="feature-pill">
+          <div class="pill-icon">📊</div>
+          <div class="pill-text">
+            <strong>Unified Dashboard</strong>
+            <span>All companies, filings & documents in one place</span>
+          </div>
+        </div>
+        <div class="feature-pill">
+          <div class="pill-icon">🔔</div>
+          <div class="pill-text">
+            <strong>Smart Compliance Alerts</strong>
+            <span>Never miss a deadline or annual filing again</span>
+          </div>
+        </div>
+        <div class="feature-pill">
+          <div class="pill-icon">🔒</div>
+          <div class="pill-text">
+            <strong>Bank-Grade Security</strong>
+            <span>256-bit encryption · SOC 2 Type II · GDPR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- bottom stats -->
+    <div class="login-visual-bottom">
+      <div>
+        <div class="vis-stat-val">12k+</div>
+        <div class="vis-stat-lbl">Active Clients</div>
+      </div>
+      <div>
+        <div class="vis-stat-val">40+</div>
+        <div class="vis-stat-lbl">Countries Served</div>
+      </div>
+      <div>
+        <div class="vis-stat-val">98%</div>
+        <div class="vis-stat-lbl">Satisfaction Rate</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══ RIGHT — FORM PANEL ══ -->
+  <main class="login-form-panel">
+    <div class="login-form-box">
+
+      <!-- mobile-only logo -->
+      <a href="index.html" class="form-logo">
+        <div class="form-logo-mark">In</div>
+        <span class="form-logo-text">Incorpor<em>a</em></span>
+      </a>
+
+      <h1 class="form-heading">Sign in</h1>
+      <p class="form-subheading">Access your client portal and manage your companies.</p>
+
+      <!-- Social logins -->
+      <div class="social-row">
+        <button class="btn-social-login social-login-btn" data-provider="Google" type="button">
+          <span class="social-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.1C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.61H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.39l3.98-3.1z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.61l3.98 3.1C6.22 6.86 8.87 4.75 12 4.75z"/></svg>
+          </span>
+          Continue with Google
+        </button>
+        <button class="btn-social-login social-login-btn" data-provider="Microsoft" type="button">
+          <span class="social-icon">
+            <svg width="16" height="16" viewBox="0 0 21 21"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
+          </span>
+          Microsoft
+        </button>
+      </div>
+
+      <div class="or-divider">or sign in with email</div>
+
+      <!-- Login form -->
+      <form id="loginForm" novalidate>
+
+        <div class="inp-group">
+          <label class="inp-label" for="email">Email Address</label>
+          <div class="inp-wrap">
+            <span class="inp-icon">✉️</span>
+            <input
+              id="email"
+              type="email"
+              class="inp-field"
+              placeholder="you@company.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+          <div class="inp-error" id="email-error">Please enter a valid email address.</div>
+        </div>
+
+        <div class="inp-group">
+          <label class="inp-label" for="password">Password</label>
+          <div class="inp-wrap">
+            <span class="inp-icon">🔑</span>
+            <input
+              id="password"
+              type="password"
+              class="inp-field"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+            <button type="button" class="inp-toggle" id="pwd-toggle" title="Toggle visibility">👁️</button>
+          </div>
+          <div class="inp-error" id="pwd-error">Password cannot be empty.</div>
+        </div>
+
+        <div class="login-meta">
+          <label class="remember-wrap">
+            <input type="checkbox" id="remember">
+            <span>Keep me signed in</span>
+          </label>
+          <a href="#" class="forgot-link" id="forgot-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-login" id="loginBtn">
+          <span class="btn-label">Sign In →</span>
+          <div class="btn-loader"></div>
+        </button>
+
+      </form>
+
+      <div class="or-divider" style="margin-top:1.5rem;">New to Incorpora?</div>
+
+      <a href="signup.html" style="
+        display:flex; align-items:center; justify-content:center; gap:8px;
+        width:100%; padding:13px;
+        border:1.5px solid rgba(200,168,75,0.35); border-radius:var(--radius);
+        background:rgba(200,168,75,0.04);
+        font-family:'DM Sans',sans-serif; font-size:.9rem; font-weight:600;
+        color:var(--gold); text-decoration:none; transition:var(--transition);
+      ">
+        Create a free account →
+      </a>
+
+      <div class="security-badge">
+        <span>🔒</span>
+        256-bit SSL encryption &nbsp;·&nbsp; GDPR Compliant &nbsp;·&nbsp; SOC 2
+      </div>
+
+    </div>
+  </main>
+
+</div>
+
+<!-- ── FORGOT PASSWORD MODAL ── -->
+<div id="forgot-modal" style="
+  display:none; position:fixed; inset:0; z-index:9000;
+  background:rgba(10,22,40,0.7); backdrop-filter:blur(8px);
+  align-items:center; justify-content:center;
+">
+  <div style="
+    background:var(--white); border-radius:var(--radius-lg);
+    padding:2.5rem; max-width:420px; width:90%; position:relative;
+    box-shadow: var(--shadow-deep); animation: fadeInUp .3s ease;
+  ">
+    <button id="forgot-close-btn" type="button" style="
+      position:absolute; top:1rem; right:1rem;
+      background:none; border:none; font-size:1.25rem;
+      cursor:pointer; color:var(--slate-light); transition:var(--transition);
+    " title="Close">✕</button>
+    <div style="text-align:center; margin-bottom:1.5rem;">
+      <div style="width:52px;height:52px;border-radius:50%;background:rgba(200,168,75,0.1);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin:0 auto 1rem;">🔑</div>
+      <h2 style="font-size:1.35rem; margin-bottom:.4rem;">Reset your password</h2>
+      <p style="color:var(--slate); font-size:.875rem;">Enter your email and we'll send a reset link within 2 minutes.</p>
+    </div>
+    <div class="inp-group">
+      <label class="inp-label" for="reset-email">Email Address</label>
+      <div class="inp-wrap">
+        <span class="inp-icon">✉️</span>
+        <input id="reset-email" type="email" class="inp-field" placeholder="you@company.com">
+      </div>
+    </div>
+    <button id="forgot-send-btn" type="button" style="
+      width:100%; padding:13px;
+      background:linear-gradient(135deg,var(--gold),var(--gold-light));
+      color:var(--navy); border:none; border-radius:var(--radius);
+      font-family:'DM Sans',sans-serif; font-size:.9rem; font-weight:700;
+      cursor:pointer; transition:var(--transition); margin-top:.5rem;
+    ">Send Reset Link →</button>
+    <p style="text-align:center;margin-top:1rem;font-size:.8rem;color:var(--slate-light);">
+      Remember your password? <a href="login.html" style="color:var(--gold);font-weight:600;text-decoration:none;">Sign in</a>
+    </p>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+// ── PASSWORD TOGGLE ──
+document.getElementById('pwd-toggle').addEventListener('click', function () {
+  const field = document.getElementById('password');
+  if (field.type === 'password') { field.type = 'text'; this.textContent = '🙈'; }
+  else { field.type = 'password'; this.textContent = '👁️'; }
+});
+
+// ── FORM VALIDATION & SUBMIT ──
+document.getElementById('loginForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  let valid = true;
+
+  const email    = document.getElementById('email');
+  const password = document.getElementById('password');
+  const emailErr = document.getElementById('email-error');
+  const pwdErr   = document.getElementById('pwd-error');
+
+  // Reset
+  [email, password].forEach(f => f.classList.remove('has-error'));
+  [emailErr, pwdErr].forEach(el => el.classList.remove('show'));
+
+  // Validate email
+  if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+    email.classList.add('has-error'); emailErr.classList.add('show'); valid = false;
+  }
+  // Validate password
+  if (!password.value.trim()) {
+    password.classList.add('has-error'); pwdErr.classList.add('show'); valid = false;
+  }
+
+  if (!valid) { window.showToast('Please fix the errors above.', 'warning'); return; }
+
+  // Simulate loading
+  const btn = document.getElementById('loginBtn');
+  btn.classList.add('loading');
+  setTimeout(() => {
+    btn.classList.remove('loading');
+    window.showToast('Signed in successfully! Redirecting…', 'success');
+    setTimeout(() => { window.location.href = 'portal.html'; }, 1200);
+  }, 1800);
+});
+
+// ── REAL-TIME VALIDATION ──
+document.getElementById('email').addEventListener('blur', function () {
+  const emailErr = document.getElementById('email-error');
+  if (this.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.value)) {
+    this.classList.add('has-error'); emailErr.classList.add('show');
+  } else {
+    this.classList.remove('has-error'); emailErr.classList.remove('show');
+  }
+});
+document.getElementById('password').addEventListener('input', function () {
+  if (this.value.trim()) {
+    this.classList.remove('has-error');
+    document.getElementById('pwd-error').classList.remove('show');
+  }
+});
+
+// ── SOCIAL LOGIN ──
+function socialLogin(provider) {
+  window.showToast(`Connecting to ${provider}…`, 'info');
+}
+
+// ── FORGOT PASSWORD MODAL ──
+function handleForgot(e) {
+  e.preventDefault();
+  const modal = document.getElementById('forgot-modal');
+  modal.style.display = 'flex';
+}
+function closeForgot() {
+  document.getElementById('forgot-modal').style.display = 'none';
+}
+function sendReset() {
+  const email = document.getElementById('reset-email').value;
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    window.showToast('Please enter a valid email address.', 'warning'); return;
+  }
+  window.showToast('Reset link sent! Check your inbox.', 'success');
+  setTimeout(closeForgot, 1500);
+}
+
+// Close modal on backdrop click
+document.getElementById('forgot-modal').addEventListener('click', function (e) {
+  if (e.target === this) closeForgot();
+});
+// Close modal on Escape
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeForgot(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UK Limited Company Registration — Incorpora</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">In</div>
+      <span class="nav-logo-text">Incorpor<span>a</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="uk-ltd.html">UK LTD</a></li>
+      <li><a href="usa-llc.html">USA LLC</a></li>
+      <li><a href="address.html">Virtual Address</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="btn-nav-login">Sign In</a>
+      <a href="signup.html" class="btn-nav-signup">Get Started</a>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="uk-ltd.html">UK LTD Registration</a>
+    <a href="usa-llc.html">USA LLC Formation</a>
+    <a href="address.html">Virtual Address</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Sign In</a>
+    <a href="signup.html">Get Started →</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-grid"></div>
+  <div class="page-header-inner">
+    <div class="hero-badge" style="margin:0 auto 1.5rem; width:fit-content;">
+      <span class="hero-badge-dot"></span> 🇬🇧 UK Limited Company
+    </div>
+    <h1 class="page-header-title" style="font-size:clamp(2rem,4vw,3rem);">Register Your UK<br>Limited Company</h1>
+    <p class="page-header-subtitle">Fast, compliant registration directly with Companies House. Certificate of Incorporation within 24–48 hours.</p>
+    <div style="display:flex; gap:2rem; justify-content:center; margin-top:2rem; flex-wrap:wrap;">
+      <div style="color:rgba(255,255,255,0.6); font-size:0.875rem; display:flex; align-items:center; gap:6px;"><span style="color:var(--gold)">✓</span> Certificate of Incorporation</div>
+      <div style="color:rgba(255,255,255,0.6); font-size:0.875rem; display:flex; align-items:center; gap:6px;"><span style="color:var(--gold)">✓</span> Memorandum & Articles</div>
+      <div style="color:rgba(255,255,255,0.6); font-size:0.875rem; display:flex; align-items:center; gap:6px;"><span style="color:var(--gold)">✓</span> Share Certificates</div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM SECTION -->
+<section class="form-section">
+  <div class="form-container" id="uk-ltd-form">
+
+    <!-- PROGRESS BAR -->
+    <div class="form-progress">
+      <div class="progress-step active">
+        <div class="progress-dot">1</div>
+        <span class="progress-label">Company</span>
+      </div>
+      <div class="progress-step">
+        <div class="progress-dot">2</div>
+        <span class="progress-label">Directors</span>
+      </div>
+      <div class="progress-step">
+        <div class="progress-dot">3</div>
+        <span class="progress-label">Shareholders</span>
+      </div>
+      <div class="progress-step">
+        <div class="progress-dot">4</div>
+        <span class="progress-label">Address</span>
+      </div>
+      <div class="progress-step">
+        <div class="progress-dot">5</div>
+        <span class="progress-label">Documents</span>
+      </div>
+      <div class="progress-step">
+        <div class="progress-dot">6</div>
+        <span class="progress-label">Compliance</span>
+      </div>
+      <div class="progress-step">
+        <div class="progress-dot">7</div>
+        <span class="progress-label">Payment</span>
+      </div>
+    </div>
+
+    <!-- STEP 1: COMPANY INFORMATION -->
+    <div class="form-card">
+      <div class="form-step active" id="step-1">
+        <h2 class="form-step-title">Company Information</h2>
+        <p class="form-step-desc">Enter the details for your new UK Limited Company. All information will be submitted to Companies House.</p>
+
+        <div class="form-section-header">
+          <div class="form-section-icon">🏢</div>
+          <span class="form-section-title">Company Name & Type</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label">Proposed Company Name <span class="required">*</span></label>
+            <input type="text" class="form-input" placeholder="e.g. Acme Trading" required>
+            <span class="form-error"></span>
+            <span class="form-hint">Do not include "Limited" or "Ltd" — we'll add this automatically.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company Suffix <span class="required">*</span></label>
+            <select class="form-select" required>
+              <option value="">Select suffix</option>
+              <option value="ltd" selected>Limited (Ltd)</option>
+              <option value="limited">Limited (full)</option>
+              <option value="plc">PLC (public)</option>
+            </select>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Alternative Name (Optional)</label>
+            <input type="text" class="form-input" placeholder="Second choice name">
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Business Activity / SIC Code <span class="required">*</span></label>
+            <select class="form-select" required>
+              <option value="">Select primary business activity</option>
+              <optgroup label="Technology">
+                <option value="62012">Software development (62012)</option>
+                <option value="62020">IT Consultancy (62020)</option>
+                <option value="63120">Web portals (63120)</option>
+              </optgroup>
+              <optgroup label="Professional Services">
+                <option value="69201">Accounting, bookkeeping (69201)</option>
+                <option value="70229">Management consulting (70229)</option>
+                <option value="74909">Other professional services (74909)</option>
+              </optgroup>
+              <optgroup label="Retail & E-Commerce">
+                <option value="47910">Retail via internet (47910)</option>
+                <option value="47990">Other retail (47990)</option>
+              </optgroup>
+              <optgroup label="Other">
+                <option value="other">Other (please specify)</option>
+              </optgroup>
+            </select>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Brief Business Description <span class="required">*</span></label>
+            <textarea class="form-textarea" placeholder="Describe what your company will do..." required rows="3"></textarea>
+            <span class="form-error"></span>
+          </div>
+        </div>
+
+        <hr class="form-divider">
+        <div class="form-section-header">
+          <div class="form-section-icon">📋</div>
+          <span class="form-section-title">Share Structure</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Number of Shares <span class="required">*</span></label>
+            <input type="number" class="form-input" value="100" min="1" required>
+            <span class="form-error"></span>
+            <span class="form-hint">Standard is 100 ordinary shares at £1 each.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Share Value (£) <span class="required">*</span></label>
+            <input type="number" class="form-input" value="1.00" step="0.01" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Share Class <span class="required">*</span></label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="share-class" value="ordinary" checked><span>Ordinary Shares</span></label>
+              <label class="radio-option"><input type="radio" name="share-class" value="multiple"><span>Multiple Classes (A & B)</span></label>
+              <label class="radio-option"><input type="radio" name="share-class" value="custom"><span>Custom (Specify in notes)</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <div></div>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span class="form-step-counter">Step 1 of 7</span>
+            <button class="btn-form-next">Continue → Directors</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: DIRECTORS -->
+      <div class="form-step" id="step-2">
+        <h2 class="form-step-title">Director Information</h2>
+        <p class="form-step-desc">All UK companies require at least one director aged 16 or over. Directors must not be disqualified.</p>
+
+        <div class="form-section-header">
+          <div class="form-section-icon">👤</div>
+          <span class="form-section-title">Director 1 (Mandatory)</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Title</label>
+            <select class="form-select">
+              <option>Mr</option><option>Ms</option><option>Mrs</option><option>Miss</option><option>Dr</option><option>Prof</option>
+            </select>
+          </div>
+          <div class="form-group"></div>
+          <div class="form-group">
+            <label class="form-label">First Name <span class="required">*</span></label>
+            <input type="text" class="form-input" placeholder="First name" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name <span class="required">*</span></label>
+            <input type="text" class="form-input" placeholder="Last name" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date of Birth <span class="required">*</span></label>
+            <input type="date" class="form-input" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nationality <span class="required">*</span></label>
+            <select class="form-select" required>
+              <option value="">Select nationality</option>
+              <option>British</option><option>American</option><option>German</option>
+              <option>French</option><option>Pakistani</option><option>Indian</option>
+              <option>Other</option>
+            </select>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Country of Residence <span class="required">*</span></label>
+            <select class="form-select" required>
+              <option value="">Select country</option>
+              <option>United Kingdom</option><option>United States</option><option>Pakistan</option>
+              <option>Germany</option><option>France</option><option>UAE</option><option>Other</option>
+            </select>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address <span class="required">*</span></label>
+            <input type="email" class="form-input" placeholder="director@email.com" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number <span class="required">*</span></label>
+            <input type="tel" class="form-input" placeholder="+44 7xxx xxxxxx" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Occupation</label>
+            <input type="text" class="form-input" placeholder="e.g. Director / Entrepreneur">
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Director's Residential Address <span class="required">*</span></label>
+            <input type="text" class="form-input" placeholder="Address line 1" required style="margin-bottom:8px;">
+            <input type="text" class="form-input" placeholder="Address line 2 (optional)" style="margin-bottom:8px;">
+          </div>
+          <div class="form-group">
+            <label class="form-label">City <span class="required">*</span></label>
+            <input type="text" class="form-input" placeholder="City" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Postcode / ZIP</label>
+            <input type="text" class="form-input" placeholder="Postcode">
+          </div>
+          <div class="form-group full">
+            <div class="checkbox-group">
+              <input type="checkbox" id="dir-also-shareholder">
+              <label class="checkbox-label" for="dir-also-shareholder">This director is also a shareholder</label>
+            </div>
+          </div>
+          <div class="form-group full">
+            <div class="checkbox-group">
+              <input type="checkbox" id="dir-psc">
+              <label class="checkbox-label" for="dir-psc">This director is a Person with Significant Control (PSC) — owns 25%+ shares or voting rights</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-form-back">← Back</button>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span class="form-step-counter">Step 2 of 7</span>
+            <button class="btn-form-next">Continue → Shareholders</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: SHAREHOLDERS -->
+      <div class="form-step" id="step-3">
+        <h2 class="form-step-title">Shareholder Information</h2>
+        <p class="form-step-desc">Enter details for all shareholders (also called members). A shareholder can be an individual or a corporate entity.</p>
+
+        <div class="form-section-header">
+          <div class="form-section-icon">📊</div>
+          <span class="form-section-title">Shareholder 1</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label">Shareholder Type <span class="required">*</span></label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="sh-type" value="individual" checked><span>🧑 Individual</span></label>
+              <label class="radio-option"><input type="radio" name="sh-type" value="corporate"><span>🏢 Corporate Entity</span></label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Full Name <span class="required">*</span></label>
+            <input type="text" class="form-input" placeholder="Full legal name" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address <span class="required">*</span></label>
+            <input type="email" class="form-input" placeholder="shareholder@email.com" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Number of Shares <span class="required">*</span></label>
+            <input type="number" class="form-input" placeholder="e.g. 100" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Share Class</label>
+            <select class="form-select">
+              <option>Ordinary</option><option>Class A</option><option>Class B</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Shareholder Address <span class="required">*</span></label>
+            <input type="text" class="form-input" placeholder="Full address" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group full">
+            <div class="checkbox-group">
+              <input type="checkbox" id="sh-psc-1">
+              <label class="checkbox-label" for="sh-psc-1">This shareholder is a PSC (holds 25% or more of shares or voting rights)</label>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem; padding:1.25rem; background:rgba(200,168,75,0.05); border:1px dashed rgba(200,168,75,0.3); border-radius:var(--radius); text-align:center; cursor:pointer; color:var(--gold); font-weight:500; font-size:0.9rem;">
+          + Add Another Shareholder
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-form-back">← Back</button>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span class="form-step-counter">Step 3 of 7</span>
+            <button class="btn-form-next">Continue → Address</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: REGISTERED ADDRESS -->
+      <div class="form-step" id="step-4">
+        <h2 class="form-step-title">Registered Office Address</h2>
+        <p class="form-step-desc">Every UK company must have a registered office address in England, Wales, Scotland, or Northern Ireland.</p>
+
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label">Address Option <span class="required">*</span></label>
+            <div class="radio-group" style="flex-direction:column; gap:0.75rem;">
+              <label class="radio-option" style="flex:unset;">
+                <input type="radio" name="address-opt" value="incorpora" checked>
+                <span>Use Incorpora's Premium London Address (£15/month) — Central London WC2</span>
+              </label>
+              <label class="radio-option" style="flex:unset;">
+                <input type="radio" name="address-opt" value="own">
+                <span>Use my own UK address</span>
+              </label>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Address Line 1 <span class="required">*</span></label>
+            <input type="text" class="form-input" value="International House, 24 Holborn Viaduct" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Address Line 2</label>
+            <input type="text" class="form-input" placeholder="Optional">
+          </div>
+          <div class="form-group">
+            <label class="form-label">City <span class="required">*</span></label>
+            <input type="text" class="form-input" value="London" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Postcode <span class="required">*</span></label>
+            <input type="text" class="form-input" value="EC1A 2BN" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Country <span class="required">*</span></label>
+            <select class="form-select" required>
+              <option>England</option><option>Wales</option><option>Scotland</option><option>Northern Ireland</option>
+            </select>
+          </div>
+        </div>
+
+        <hr class="form-divider">
+        <div class="form-section-header">
+          <div class="form-section-icon">📬</div>
+          <span class="form-section-title">SAIL Address (Optional)</span>
+        </div>
+        <p style="font-size:0.875rem; color:var(--slate); margin-bottom:1rem;">A Single Alternative Inspection Location (SAIL) is where company records are kept if not at the registered office.</p>
+        <div class="form-grid">
+          <div class="form-group full">
+            <div class="checkbox-group">
+              <input type="checkbox" id="use-sail">
+              <label class="checkbox-label" for="use-sail">I want to designate a SAIL address</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-form-back">← Back</button>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span class="form-step-counter">Step 4 of 7</span>
+            <button class="btn-form-next">Continue → Documents</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5: DOCUMENTS -->
+      <div class="form-step" id="step-5">
+        <h2 class="form-step-title">Identity Documents</h2>
+        <p class="form-step-desc">Anti-money laundering (AML) regulations require us to verify the identity of all directors and shareholders.</p>
+
+        <div class="form-section-header">
+          <div class="form-section-icon">🪪</div>
+          <span class="form-section-title">Photo ID — Director 1</span>
+        </div>
+        <div class="form-group full" style="margin-bottom:1.5rem;">
+          <label class="form-label">Passport or National ID Card <span class="required">*</span></label>
+          <div class="upload-zone">
+            <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+            <div class="upload-icon">📄</div>
+            <div class="upload-text"><strong>Click to upload</strong> or drag and drop</div>
+            <div class="upload-size">PDF, JPG, PNG — Max 10MB</div>
+          </div>
+          <div class="uploaded-files"></div>
+        </div>
+
+        <div class="form-section-header">
+          <div class="form-section-icon">🏠</div>
+          <span class="form-section-title">Proof of Address — Director 1</span>
+        </div>
+        <div class="form-group full" style="margin-bottom:1.5rem;">
+          <label class="form-label">Utility Bill or Bank Statement (dated within 3 months) <span class="required">*</span></label>
+          <div class="upload-zone">
+            <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+            <div class="upload-icon">🏠</div>
+            <div class="upload-text"><strong>Click to upload</strong> or drag and drop</div>
+            <div class="upload-size">PDF, JPG, PNG — Max 10MB</div>
+          </div>
+          <div class="uploaded-files"></div>
+        </div>
+
+        <div class="form-section-header">
+          <div class="form-section-icon">📝</div>
+          <span class="form-section-title">Additional Documents (Optional)</span>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Any Additional Supporting Documents</label>
+          <div class="upload-zone">
+            <input type="file" accept=".pdf,.jpg,.jpeg,.png" multiple>
+            <div class="upload-icon">📎</div>
+            <div class="upload-text"><strong>Click to upload multiple files</strong></div>
+            <div class="upload-size">Shareholder docs, corporate docs, etc. — Max 10MB each</div>
+          </div>
+          <div class="uploaded-files"></div>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-form-back">← Back</button>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span class="form-step-counter">Step 5 of 7</span>
+            <button class="btn-form-next">Continue → Compliance</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6: COMPLIANCE -->
+      <div class="form-step" id="step-6">
+        <h2 class="form-step-title">Compliance Questions</h2>
+        <p class="form-step-desc">Required regulatory checks as part of our AML and KYC obligations. All information is kept strictly confidential.</p>
+
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label">What is the primary source of funds for this company? <span class="required">*</span></label>
+            <select class="form-select" required>
+              <option value="">Select source of funds</option>
+              <option>Personal savings</option>
+              <option>Business revenue / profits</option>
+              <option>Investment / venture capital</option>
+              <option>Inheritance</option>
+              <option>Salary / employment income</option>
+              <option>Sale of property or assets</option>
+              <option>Other (please specify)</option>
+            </select>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Expected annual turnover in Year 1 <span class="required">*</span></label>
+            <select class="form-select" required>
+              <option value="">Select range</option>
+              <option>£0 – £10,000</option>
+              <option>£10,001 – £50,000</option>
+              <option>£50,001 – £100,000</option>
+              <option>£100,001 – £500,000</option>
+              <option>£500,001 – £1,000,000</option>
+              <option>Over £1,000,000</option>
+            </select>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Countries where the company will primarily operate <span class="required">*</span></label>
+            <input type="text" class="form-input" placeholder="e.g. United Kingdom, Pakistan, USA" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Does the company have any connection to a Politically Exposed Person (PEP)? <span class="required">*</span></label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="pep" value="no" checked><span>No</span></label>
+              <label class="radio-option"><input type="radio" name="pep" value="yes"><span>Yes (details required)</span></label>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Have any directors or shareholders been subject to insolvency proceedings in the past 5 years? <span class="required">*</span></label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="insolvency" value="no" checked><span>No</span></label>
+              <label class="radio-option"><input type="radio" name="insolvency" value="yes"><span>Yes (please explain)</span></label>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Additional Notes or Special Instructions</label>
+            <textarea class="form-textarea" placeholder="Any special requirements, questions, or additional information..."></textarea>
+          </div>
+          <div class="form-group full">
+            <div class="checkbox-group">
+              <input type="checkbox" id="terms-uk" required>
+              <label class="checkbox-label" for="terms-uk">I confirm that all information provided is accurate and complete to the best of my knowledge. I understand that providing false information is a criminal offence. <span class="required">*</span></label>
+            </div>
+          </div>
+          <div class="form-group full">
+            <div class="checkbox-group">
+              <input type="checkbox" id="privacy-uk">
+              <label class="checkbox-label" for="privacy-uk">I agree to Incorpora's Privacy Policy and Terms of Service.</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-form-back">← Back</button>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span class="form-step-counter">Step 6 of 7</span>
+            <button class="btn-form-next">Continue → Payment</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7: PAYMENT -->
+      <div class="form-step" id="step-7">
+        <h2 class="form-step-title">Choose Your Plan & Pay</h2>
+        <p class="form-step-desc">Select the package that best fits your needs. All plans include Companies House filing and Certificate of Incorporation.</p>
+
+        <div class="plan-cards">
+          <div class="plan-card">
+            <div class="plan-name">Essential</div>
+            <div class="plan-price-val">£49</div>
+            <div class="plan-price-per">one-time payment</div>
+            <ul class="plan-features">
+              <li>Certificate of Incorporation</li>
+              <li>Memorandum & Articles</li>
+              <li>Share Certificates</li>
+              <li>Digital document delivery</li>
+              <li>24–48 hour processing</li>
+            </ul>
+          </div>
+          <div class="plan-card selected" style="position:relative;">
+            <span class="plan-popular">MOST POPULAR</span>
+            <div class="plan-name">Professional</div>
+            <div class="plan-price-val">£99</div>
+            <div class="plan-price-per">one-time payment</div>
+            <ul class="plan-features">
+              <li>Everything in Essential</li>
+              <li>Virtual Registered Address (1yr)</li>
+              <li>Bank account introduction</li>
+              <li>Priority 24hr processing</li>
+              <li>VAT registration guidance</li>
+              <li>Compliance reminders</li>
+            </ul>
+          </div>
+          <div class="plan-card">
+            <div class="plan-name">Elite</div>
+            <div class="plan-price-val">£199</div>
+            <div class="plan-price-per">one-time payment</div>
+            <ul class="plan-features">
+              <li>Everything in Professional</li>
+              <li>Same-day processing</li>
+              <li>Nominee director option</li>
+              <li>Annual confirmation filing</li>
+              <li>Dedicated account manager</li>
+              <li>1hr legal consultation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="payment-fields">
+          <div class="form-section-header">
+            <div class="form-section-icon">💳</div>
+            <span class="form-section-title">Payment Details</span>
+          </div>
+          <div class="card-logos">
+            <span class="card-logo">VISA</span>
+            <span class="card-logo">MC</span>
+            <span class="card-logo">AMEX</span>
+            <span class="card-logo">PayPal</span>
+          </div>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label">Cardholder Name <span class="required">*</span></label>
+              <input type="text" class="form-input" placeholder="Name on card" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Card Number <span class="required">*</span></label>
+              <input type="text" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Expiry Date <span class="required">*</span></label>
+              <input type="text" class="form-input" placeholder="MM / YY" maxlength="7" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">CVV <span class="required">*</span></label>
+              <input type="text" class="form-input" placeholder="123" maxlength="4" required>
+              <span class="form-error"></span>
+            </div>
+          </div>
+          <div class="order-summary">
+            <div class="order-row"><span>UK LTD Registration (Professional)</span><span>£99.00</span></div>
+            <div class="order-row"><span>Virtual Address (12 months)</span><span>Included</span></div>
+            <div class="order-row"><span>Companies House Fee</span><span>£12.00</span></div>
+            <div class="order-row"><span>VAT (20%)</span><span>£22.20</span></div>
+            <div class="order-row total"><span>Total Due</span><span class="price">£133.20</span></div>
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-form-back">← Back</button>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span class="form-step-counter">Step 7 of 7</span>
+            <button class="btn-form-next" id="uk-submit-btn" type="button">🔒 Submit &amp; Pay</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUCCESS SCREEN (hidden initially) -->
+      <div id="success-screen" style="display:none;">
+        <div class="success-screen">
+          <div class="success-icon">✓</div>
+          <h2 class="success-title">Application Submitted!</h2>
+          <p class="success-desc">Your UK LTD registration has been received. You'll receive a confirmation email within 15 minutes and your Certificate of Incorporation within 24–48 hours.</p>
+          <div style="background:rgba(200,168,75,0.05); border:1px solid rgba(200,168,75,0.2); border-radius:var(--radius); padding:1.25rem; margin-bottom:2rem; font-size:0.875rem; color:var(--slate);">
+            <strong>Reference Number:</strong> INC-UK-2025-84921
+          </div>
+          <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+            <a href="portal.html" class="btn-primary">View in Client Portal →</a>
+            <a href="index.html" class="btn-secondary">Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <a href="index.html" class="nav-logo" style="margin-bottom:1rem; display:inline-flex;">
+        <div class="nav-logo-mark">In</div>
+        <span class="nav-logo-text">Incorpor<span>a</span></span>
+      </a>
+      <p class="footer-brand-desc">Professional company formation services for the UK and USA.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Services</p>
+      <ul class="footer-links">
+        <li><a href="uk-ltd.html">UK LTD Registration</a></li>
+        <li><a href="usa-llc.html">USA LLC Formation</a></li>
+        <li><a href="address.html">Virtual Address</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Support</p>
+      <ul class="footer-links">
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="portal.html">Client Portal</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Legal</p>
+      <ul class="footer-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-bottom-text">© 2025 Incorpora Ltd. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function submitForm() {
+  document.querySelector('.form-card').innerHTML = document.getElementById('success-screen').innerHTML;
+  document.getElementById('success-screen').style.display = 'block';
+  window.showToast('Application submitted successfully!', 'success');
+}
+</script>
+</body>
+</html>
